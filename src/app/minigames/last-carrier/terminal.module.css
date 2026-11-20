@@ -1,0 +1,159 @@
+.game {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+    padding: 1rem 1rem 5.5rem;
+}
+
+.terminal {
+    overflow: hidden;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background: #292929;
+    color: #eee;
+}
+
+.titlebar,
+.statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.4rem 0.65rem;
+    font: 0.875rem/1.4 system-ui, sans-serif;
+}
+
+.titlebar {
+    border-bottom: 1px solid #555;
+    background: #333;
+}
+
+.titlebar h1 {
+    font: inherit;
+    font-weight: 600;
+}
+
+.tools {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.tools button,
+.submit {
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 0.15rem 0.45rem;
+    color: inherit;
+    font: 0.875rem/1.4 system-ui, sans-serif;
+}
+
+.tools button:hover,
+.submit:hover {
+    border-color: #646464;
+    background: #454545;
+}
+
+.tools button:disabled,
+.submit:disabled {
+    opacity: 0.5;
+}
+
+.screen {
+    height: clamp(18rem, calc(100svh - 13rem), 45rem);
+    overflow: auto;
+    padding: 0.5rem 0.65rem;
+    background: #111;
+    color: #e8e8e8;
+    scrollbar-color: #5b5b5b #202020;
+    font: 1rem/1.4 "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+
+.entry p,
+.entry pre {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.entry pre {
+    font: inherit;
+}
+
+.error {
+    color: #ff9e9e;
+}
+
+.prompt,
+.success {
+    color: #9ad77e;
+}
+
+.commandLine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1ch;
+}
+
+.commandLine .prompt {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.commandLine input {
+    flex: 1 1 7rem;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    caret-color: #fff;
+    font: inherit;
+}
+
+.commandLine input:focus {
+    outline: 0;
+}
+
+.commandLine input:focus-visible {
+    box-shadow: inset 0 -1px #626262;
+}
+
+.submit {
+    border-color: #555;
+    background: #292929;
+}
+
+.statusbar {
+    border-top: 1px solid #444;
+    color: #c4c4c4;
+}
+
+.terminal :is(button, [role="log"]):focus-visible {
+    outline: 1px solid #ddd;
+    outline-offset: -1px;
+}
+
+@media (pointer: fine) {
+    .submit:not(:focus-visible) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+@media (max-width: 35rem) {
+    .game {
+        padding-inline: 0.5rem;
+    }
+
+    .screen {
+        height: clamp(18rem, 56svh, 34rem);
+        font-size: 0.9375rem;
+    }
+
+    .commandLine input {
+        font-size: 1rem;
+    }
+}

@@ -1,7 +1,15 @@
-import {Project} from "@/types/project";
-import {Minigame} from "@/types/core";
+import type { Minigame } from "@/types/core";
+
+export const lastCarrier: Minigame = {
+    key: "last-carrier",
+    slug: "last-carrier",
+    name: "Last Carrier",
+    description: "Search an abandoned relay terminal, piece together four fragments, and capture the flag.",
+    tags: ["Terminal", "CTF"],
+};
 
 export const minigames: Minigame[] = [
+    lastCarrier,
     {
         key: "blackjack",
         name: "Blackjack",

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { FaPlay } from "react-icons/fa";
-import { Minigame } from "@/types/core";
+import { FaTerminal } from "react-icons/fa6";
 import { minigames } from "@/util/minigames";
 import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 const tagColors: Record<string, string> = {
     luck: "bg-amber-500/10 text-amber-400 border-amber-500/20",
@@ -13,6 +14,8 @@ const tagColors: Record<string, string> = {
     dice: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
     classic: "bg-rose-500/10 text-rose-400 border-rose-500/20",
     new: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+    terminal: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+    ctf: "bg-amber-500/10 text-amber-400 border-amber-500/20",
 };
 
 function getTagStyle(tag: string) {
@@ -29,13 +32,13 @@ const containerVariants = {
     },
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
 };
 
 export default function Minigames() {
-    const games: Minigame[] = (minigames as Minigame[]).filter((g) => g.enabled !== false);
+    const games = minigames.filter((game) => game.enabled !== false);
 
     if (!games.length) {
         return (
@@ -60,7 +63,7 @@ export default function Minigames() {
                     </h1>
                 </div>
                 <p className="text-neutral-500 text-sm sm:text-base ml-[1.1rem] sm:ml-[1.2rem]">
-                    Pick a game and test your luck.
+                    Pick a terminal puzzle, classic, or casino game.
                 </p>
                 <div className="mt-4 flex items-center gap-3 ml-[1.1rem]">
                     <span className="text-xs font-mono text-neutral-600 bg-neutral-800/50 px-3 py-1 rounded-full">
@@ -77,8 +80,7 @@ export default function Minigames() {
                 animate="show"
             >
                 {games.map((game) => (
-                    // @ts-ignore
-                    <motion.div key={game.key ?? game.slug} variants={cardVariants}>
+                    <motion.div key={game.key} variants={cardVariants}>
                         <Link
                             href={`/minigames/${game.slug}`}
                             className="group relative flex flex-col rounded-2xl box-primary p-5 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/5 hover:border-neutral-700 h-full overflow-hidden"
@@ -97,7 +99,11 @@ export default function Minigames() {
                                 </div>
 
                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-800 border border-neutral-700 text-neutral-500 group-hover:bg-emerald-500 group-hover:border-emerald-400 group-hover:text-neutral-950 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-emerald-500/20">
-                                    <FaPlay className="text-xs ml-0.5" />
+                                    {game.tags?.includes("Terminal") ? (
+                                        <FaTerminal aria-hidden="true" className="text-sm" />
+                                    ) : (
+                                        <FaPlay aria-hidden="true" className="text-xs ml-0.5" />
+                                    )}
                                 </span>
                             </div>
 
