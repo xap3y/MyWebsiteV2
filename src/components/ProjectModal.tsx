@@ -3,6 +3,7 @@
 import React, { MouseEvent, useEffect, useRef, useState } from "react";
 import { Project, ProjectButton } from "@/types/project";
 import { Icon } from "@iconify/react";
+import { TagChip } from "@/components/ProjectCard";
 
 export default function ProjectModal({
                                          open,
@@ -132,16 +133,9 @@ export default function ProjectModal({
                         <h2 className="text-2xl sm:text-3xl font-bold">{project.name}</h2>
 
                         {project.tags?.length > 0 && (
-                            <div className="mt-4 flex flex-wrap gap-2">
+                            <div className="mt-3 flex flex-wrap gap-1.5">
                                 {project.tags.map((tag) => (
-                                    <img
-                                        className="h-6 w-auto"
-                                        key={tag}
-                                        alt="tech"
-                                        src={tag}
-                                        draggable={false}
-                                        loading="lazy"
-                                    />
+                                    <TagChip key={tag} tag={tag} />
                                 ))}
                             </div>
                         )}

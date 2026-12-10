@@ -314,3 +314,64 @@ export const projects: Project[] = [
         ]
     },
 ]
+
+export interface Tag {
+    label: string;
+    icon?: string; // iconify name, from the badge's logo
+    color?: string; // brand colour, from the badge's colour
+}
+
+// Shields colour names used in our badges; anything else is hex.
+const NAMED_COLORS: Record<string, string> = { black: "#000000", orange: "#F38020" };
+
+// Too dark to see on the site's near-black background: show the icon light instead.
+function readable(hex: string): string | undefined {
+    const n = parseInt(hex.slice(1).padEnd(6, hex.slice(-1)), 16);
+    const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    return lum > 0.35 ? hex : undefined;
+}
+
+// Project tags are shields.io badge URLs; pull out label, logo and colour so we can render our own chips.
+// Returns null for dynamic badges (e.g. download counters) that only make sense as the image.
+export function parseTag(url: string): Tag | null {
+    try {
+        let u = new URL(url);
+        // GitHub camo proxy: last path segment is the original URL, hex-encoded
+        if (u.hostname === "camo.githubusercontent.com") {
+            const hex = u.pathname.split("/").pop() ?? "";
+            u = new URL(hex.replace(/../g, (h) => String.fromCharCode(parseInt(h, 16))));
+        }
+
+        const logo = u.searchParams.get("logo");
+        // simple-icons slugs: lowercase, "." spelled "dot", no dashes/spaces; skip inline data: logos
+        const icon = logo && !logo.startsWith("data:")
+            ? "simple-icons:" + logo.toLowerCase().replace(/\./g, "dot").replace(/[-\s]/g, "")
+            : undefined;
+
+        let label: string, rawColor: string | undefined;
+        const message = u.searchParams.get("message");
+        if (message) {
+            label = message;
+            rawColor = u.searchParams.get("color") ?? undefined;
+        } else if (u.pathname.startsWith("/badge/")) {
+            const badge = decodeURIComponent(u.pathname.replace(/^\/badge\//, "").replace(/\.svg$/, ""));
+            // shields format is label-message-color or label-color; "--" is an escaped dash
+            const parts = badge.replace(/--/g, "\0").split("-").map((p) => p.replace(/\0/g, "-").replace(/_/g, " "));
+            label = parts.slice(0, -1).join(" ") || badge;
+            rawColor = parts.length > 1 ? parts[parts.length - 1] : undefined;
+        } else {
+            return null;
+        }
+
+        const toHex = (c?: string | null) => c?.startsWith("#") ? c
+            : c && /^[0-9a-f]{3,6}$/i.test(c) ? "#" + c
+            : c ? NAMED_COLORS[c] : undefined;
+        // Dark badges carry the brand colour on the logo instead (e.g. React).
+        const bg = toHex(rawColor), fg = toHex(u.searchParams.get("logoColor"));
+        const color = (bg && readable(bg)) ?? (fg && fg.toLowerCase() !== "#ffffff" && fg.toLowerCase() !== "#fff" ? readable(fg) : undefined);
+
+        return { label, icon, color };
+    } catch {
+        return null;
+    }
+}

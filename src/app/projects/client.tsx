@@ -15,15 +15,15 @@ export default function Projects() {
 
     return (
         <main className="animate-fadeBlur">
-            <div className="mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-8 pt-10">
-                <h1 className="font-bold text-4xl sm:text-5xl text-center">
-                    My Projects
-                </h1>
-                <p className="text-center text-white/60 mt-4">
-                    A selection of things I’ve built and maintained.
-                </p>
+            <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 pt-12">
+                <header className="mb-8">
+                    <h1 className="text-3xl font-bold">Projects</h1>
+                    <p className="mt-2 text-sm text-white/50">
+                        A selection of things I’ve built and maintained.
+                    </p>
+                </header>
 
-                <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     {projects.map((project) => (
                         <ProjectCard
                             key={project.name}

@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AboutMeLink } from "@/components/aboutmeLink";
 import { Icon } from "@iconify/react";
 import { technologies } from "@/util/technologies";
 import { TechnologyCard } from "@/components/technologyCard";
 import { UserInfo } from "@/types/lanyard";
-import {resolveLanyardAssetUrl} from "@/util/lanyard";
+import { getMyDetails, resolveLanyardAssetUrl } from "@/util/lanyard";
 
 interface Props {
     discord?: UserInfo;
@@ -34,7 +34,19 @@ function platform(discord?: UserInfo) {
     return null;
 }
 
-export default function About({ discord }: Props) {
+export default function About({ discord: discordProp }: Props) {
+    // The home page passes live status in; standalone /about fetches its own.
+    const [fetched, setFetched] = useState<UserInfo>();
+    const discord = discordProp ?? fetched;
+
+    useEffect(() => {
+        if (discordProp) return;
+        const load = () => getMyDetails().then(setFetched).catch(() => {});
+        load();
+        const id = setInterval(load, 10000);
+        return () => clearInterval(id);
+    }, [discordProp]);
+
     const color = statusColor(discord?.discord_status);
     const plat = platform(discord);
 
@@ -73,75 +85,53 @@ export default function About({ discord }: Props) {
 
     return (
         <main className="animate-fadeBlur">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12">
+            <div className="mx-auto max-w-2xl px-4 sm:px-6 pt-12">
                 {/* HERO */}
-                <div className="text-center">
-                    <h1 className="font-bold text-4xl sm:text-5xl">About me</h1>
-                    <p className="mt-4 text-white/70 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+                <header>
+                    <h1 className="text-3xl font-bold">About me</h1>
+                    <p className="mt-3 leading-relaxed text-white/60">
                         I am a developer from the Czech Republic with a passion for building
                         clean, fast, and practical apps. Most of my work is open-source on{" "}
                         <AboutMeLink label={"GitHub"} href={"https://github.com/xap3y"} />.
                         You can also check the Projects page on this website.
                     </p>
-                </div>
+                </header>
 
                 {/* TECHNOLOGIES */}
-                <div className="mt-12">
-                    <h2 className="font-bold text-3xl sm:text-4xl text-center">
-                        Technologies
-                    </h2>
+                <section className="mt-12">
+                    <h2 className="text-lg font-bold">Technologies</h2>
+                    <p className="text-sm text-white/40">What I work with day to day.</p>
 
-                    <div className="mt-6 box-primary bg-transparent p-5">
-                        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 select-none">
-                            {technologies.map((tech) => (
-                                (tech.link) ? (
-                                    <div key={tech.label}>
-                                        <a href={tech.link} target="_blank" rel="noreferrer">
-                                            <TechnologyCard label={tech.label} icon={tech.icon}/>
-                                        </a>
-                                    </div>
-                                ) : (
-                                    <div key={tech.label}>
-                                        <TechnologyCard label={tech.label} icon={tech.icon}/>
-                                    </div>
-                                )
-                            ))}
-                        </div>
-                    </div>
-                </div>
+                    <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        {technologies.map((tech) => (
+                            <li key={tech.label}>
+                                <TechnologyCard {...tech} />
+                            </li>
+                        ))}
+                    </ul>
+                </section>
 
                 {/* CONTACT */}
-                <div className="mt-14 pb-16">
-                    <h2 className="font-bold text-3xl sm:text-4xl text-center">
-                        Contact
-                    </h2>
+                <section className="mt-12 pb-16">
+                    <h2 className="text-lg font-bold">Contact</h2>
+                    <p className="text-sm text-white/40">Fastest way to reach me is Discord.</p>
 
                     <a
                         href={"https://discordapp.com/users/853316867544449025"}
                         target="_blank"
                         rel="noreferrer"
-                        className="block mt-6"
+                        className="group block mt-4"
                     >
                         <div
                             className={[
                                 "box-primary",
                                 "p-4 sm:p-5",
-                                "transition-all duration-200",
-                                "hover:brightness-110 hover:shadow-xl",
-                                "active:scale-[0.99]",
+                                "transition-colors",
+                                "group-hover:border-[#5865F2]",
                             ].join(" ")}
                         >
-                            {/* Header bar (Discord-like) */}
-                            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                                <div className="flex items-center gap-2 text-white/80">
-                                    <Icon icon={"ic:baseline-discord"} width={18} height={18} />
-                                    <span className="text-sm font-semibold">discord</span>
-                                </div>
-                                <Icon icon={"material-symbols:close"} className="text-white/50" />
-                            </div>
-
                             {/* Body */}
-                            <div className="mt-4 flex items-center gap-4">
+                            <div className="flex items-center gap-4">
                                 <div className="relative w-12 h-12 shrink-0">
                                     <img
                                         alt={"pfp"}
@@ -266,7 +256,7 @@ export default function About({ discord }: Props) {
                             </div>
                         </div>
                     </a>
-                </div>
+                </section>
             </div>
         </main>
     );

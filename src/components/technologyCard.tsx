@@ -2,43 +2,40 @@
 
 import React from "react";
 import { Icon } from "@iconify/react";
+import { ArrowUpRight } from "lucide-react";
+import { Technology } from "@/types/core";
 
-export function TechnologyCard({ label, icon }: { label: string; icon: string }) {
-    return (
-        <div
-            className={[
-                // “pill button” look
-                "group inline-flex items-center gap-2",
-                "px-3.5 py-2",
-                "rounded-2xl",
-                // keep your theme but make it feel like a button
-                "bg-primary2/60 border border-primary0/70",
-                "transition-all duration-200",
-                "hover:bg-primary2/80 hover:border-primary0",
-                "hover:-translate-y-0.5 hover:shadow-xl",
-                "active:translate-y-0 active:shadow-none active:scale-[0.99]",
-                "select-none",
-            ].join(" ")}
+export function TechnologyCard({ label, icon, link }: Technology) {
+    const content = (
+        <>
+            {(icon.startsWith("http") || icon.startsWith("/")) ? (
+                <img src={icon} alt="" className="h-5 w-5 shrink-0" />
+            ) : (
+                <Icon icon={icon} width={20} height={20} className="shrink-0 text-white/80" />
+            )}
+            <span className="truncate text-sm font-medium">{label}</span>
+            {link ? (
+                <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="ml-auto shrink-0 text-white/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                />
+            ) : null}
+        </>
+    );
+
+    const className = "group box-primary flex items-center gap-3 px-3 py-2.5 select-none";
+
+    return link ? (
+        <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            className={`${className} transition-colors hover:border-white/20 focus-visible:border-white/20 focus-visible:outline-none`}
         >
-      <span
-          className={[
-              "h-8 w-8 rounded-xl",
-              "bg-black/20 border border-white/10",
-              "flex items-center justify-center",
-              "transition-colors duration-200",
-              "group-hover:bg-black/30",
-          ].join(" ")}
-      >
-          {
-              (icon.startsWith("http") || icon.startsWith("/")) ? (
-                  <img src={icon} alt={label} className="w-5 h-5" />
-              ) : <Icon icon={icon} width={18} height={18} />
-          }
-      </span>
-
-            <span className="text-sm font-semibold text-white/90 whitespace-nowrap">
-        {label}
-      </span>
-        </div>
+            {content}
+        </a>
+    ) : (
+        <div className={className}>{content}</div>
     );
 }

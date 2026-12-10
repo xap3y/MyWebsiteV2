@@ -2,68 +2,63 @@
 
 import { linktree } from "@/util/config";
 import { Icon } from "@iconify/react";
+import { ArrowUpRight } from "lucide-react";
 import React from "react";
 
 export default function Links() {
     return (
         <main className="animate-fadeBlur">
-            <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 pt-10">
-                <h1 className="text-4xl sm:text-5xl font-bold text-center">
-                    Linktree
-                </h1>
-                <p className="mt-3 text-center text-white/60">
-                    Quick links to my profiles and platforms.
-                </p>
+            <div className="mx-auto max-w-2xl px-4 sm:px-6 pt-12 pb-16">
+                <header className="mb-8 flex items-center gap-4">
+                    <img
+                        src="/icons/mypfp.png"
+                        alt=""
+                        width={56}
+                        height={56}
+                        className="h-14 w-14 rounded-full border-4 border-primary0"
+                    />
+                    <div>
+                        <h1 className="text-2xl font-bold">@XAP3Y</h1>
+                        <p className="text-sm text-white/50">Where else you can find me.</p>
+                    </div>
+                </header>
 
-                <div className="mt-10 grid grid-cols-1 gap-3">
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {linktree.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.link}
-                            target="_blank"
-                            rel="noreferrer"
-                            draggable={false}
-                            className="group block"
-                        >
-                            {/* Keep your border style from box-primary, but make the INSIDE use platform bg */}
-                            <div className="box-primary p-0 overflow-hidden">
-                                <div
-                                    className={[
-                                        "rounded-[6px]", // sits inside the box-primary border
-                                        link.bg, // platform gradient background
-                                        "px-4 sm:px-5 py-4",
-                                        "flex items-center gap-4",
-                                        "transition-all duration-200",
-                                        "group-hover:brightness-110 group-hover:shadow-xl",
-                                        "group-active:scale-[0.99]",
-                                    ].join(" ")}
-                                >
-                                    {/* icon chip to keep readability on bright gradients */}
-                                    <div className="h-11 w-11 rounded-xl bg-black/25 border border-white/15 flex items-center justify-center shrink-0">
-                                        {link.img ? <Icon icon={link.img} width={26} height={26} /> : null}
-                                    </div>
+                        <li key={link.name}>
+                            <a
+                                href={link.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                draggable={false}
+                                style={{ "--accent": link.color } as React.CSSProperties}
+                                className="group box-primary flex items-center gap-3 p-4 transition-colors hover:border-[var(--accent)] focus-visible:border-[var(--accent)] focus-visible:outline-none"
+                            >
+                                {link.img ? (
+                                    <Icon
+                                        icon={link.img}
+                                        width={24}
+                                        height={24}
+                                        className="shrink-0 text-[var(--accent)]"
+                                    />
+                                ) : null}
 
-                                    <div className="min-w-0 flex-1">
-                                        <h2 className="text-lg sm:text-xl font-bold truncate">
-                                            {link.name}
-                                        </h2>
-                                        {link.desc ? (
-                                            <p className="mt-0.5 text-xs sm:text-sm text-white/80 truncate">
-                                                {link.desc}
-                                            </p>
-                                        ) : null}
-                                    </div>
-
-                                    <div className="text-white/80 group-hover:text-white transition-colors select-none">
-                                        →
-                                    </div>
+                                <div className="min-w-0 flex-1">
+                                    <p className="font-semibold leading-tight">{link.name}</p>
+                                    {link.desc ? (
+                                        <p className="truncate text-xs text-white/40">{link.desc}</p>
+                                    ) : null}
                                 </div>
-                            </div>
-                        </a>
-                    ))}
-                </div>
 
-                <div className="mt-16 h-1" />
+                                <ArrowUpRight
+                                    size={16}
+                                    aria-hidden="true"
+                                    className="shrink-0 text-white/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                                />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </main>
     );
