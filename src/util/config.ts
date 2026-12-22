@@ -1,3 +1,5 @@
+export const SITE_URL = "https://xap3y.eu";
+
 export const socials = [
     {
         name: "GitHub",

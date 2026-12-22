@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import {Navigation} from "@/components/navigation";
 import Links from "@/app/links/client";
+
+export const metadata: Metadata = {
+    title: "@XAP3Y - Links",
+    description: "Where to find XAP3Y online: GitHub, Discord, Telegram, Modrinth, SpigotMC and more.",
+};
 
 export default function Page() {
     return (

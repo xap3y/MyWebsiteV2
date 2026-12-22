@@ -1,6 +1,7 @@
 'use client';
 
-import { Project, ProjectButton } from "@/types/project";
+import { Project, ProjectButton, ProjectStats as Stats } from "@/types/project";
+import ProjectStats from "@/components/ProjectStats";
 import React from "react";
 import { Icon } from "@iconify/react";
 import { parseTag } from "@/util/projects";
@@ -10,9 +11,11 @@ const MAX_TAGS = 3;
 
 export default function ProjectCard({
     project,
+    stats,
     onOpen,
 }: {
     project: Project;
+    stats?: Stats;
     onOpen: () => void;
 }) {
     const { name, tags, description, large_image, left_button, right_button } = project;
@@ -58,6 +61,8 @@ export default function ProjectCard({
                         )}
                     </ul>
                 )}
+
+                <ProjectStats stats={stats} />
 
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 text-sm">
                     {buttons.map((b) => (
