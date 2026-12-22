@@ -65,6 +65,44 @@ export const projects: Project[] = [
         ]
     },
     {
+        name: "XFCE Capture",
+        github: "sharex-linux",
+        url: "https://github.com/xap3y/sharex-linux",
+        description: "Unofficial screenshot tool for Linux inspired by ShareX, built for XFCE on X11 with Rust and GTK 4. Select a region, ellipse or freehand shape, then annotate it with arrows, text, numbered steps, highlights, blur or pixelation. Screenshots can be copied, saved or uploaded automatically to Imgur, Chevereto, vgy.me or your own host, and custom uploaders can be imported from ShareX .sxcu files.",
+        tags: [
+            "https://img.shields.io/badge/Rust-%23000000.svg?logo=rust&logoColor=white",
+            "https://img.shields.io/badge/GTK%204-7FE719?logo=gtk&logoColor=white",
+            "https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black"
+        ],
+        left_button: {
+            label: "Source",
+            href: "https://github.com/xap3y/sharex-linux",
+            icon: "mdi:github"
+        }
+    },
+    {
+        name: "Personal Stickers",
+        github: "vc-personal-stickers",
+        url: "https://github.com/xap3y/vc-personal-stickers",
+        description: "Vencord plugin that adds a local, unlimited sticker library to Discord. Import images, videos or whole .zip packs, sort them into custom bookmarks and send them from a native-style picker with search and favorites. Videos and images are converted to small looping GIFs and cached locally, and any media in chat can be saved with a right-click.",
+        tags: [
+            "https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff",
+            "https://img.shields.io/badge/React-%2320232a.svg?logo=react&logoColor=%2361DAFB",
+            "https://img.shields.io/badge/Vencord-5865F2?logo=discord&logoColor=white"
+        ],
+        left_button: {
+            label: "Source",
+            href: "https://github.com/xap3y/vc-personal-stickers",
+            icon: "mdi:github"
+        },
+        gallery: [
+            "/img/stickers/01.png",
+            "/img/stickers/02.png",
+            "/img/stickers/03.png",
+            "/img/stickers/04.png"
+        ]
+    },
+    {
         name: "XaGUI",
         github: "XaGUI",
         url: "https://xagui.xap3y.eu",
