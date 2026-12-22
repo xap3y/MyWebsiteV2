@@ -20,7 +20,7 @@ const description = "XAP3Y is a developer from the Czech Republic building web a
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: "XAP3Y - Developer from the Czech Republic",
+    title: "xap3y.eu",
     description,
     keywords: ["XAP3Y", "XAP3X", "Martin Hoke", "ksapeks", "xapex", "xapey", "xap3j", "Hoke Martin", "ксап3й", "ксапей"],
     // "./" resolves to the current path, so every page points at itself.

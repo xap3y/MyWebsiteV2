@@ -44,5 +44,5 @@ async function postToDiscordWebhook(ip: string, route: string, ua: string) {
 }
 
 export const config = {
-    matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|opengraph-image|api/stats|fonts|robots.txt|sitemap.xml).*)"],
+    matcher: ["/((?!_next/static|_next/image|favicon.ico|opengraph-image|api/stats|fonts|robots.txt|sitemap.xml).*)"],
 };
