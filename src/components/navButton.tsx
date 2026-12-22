@@ -1,12 +1,12 @@
-import {ReactNode} from "react";
+import {MouseEvent, ReactNode} from "react";
 import {IconType} from "react-icons";
 
 interface Props {
     label: string;
-    route: string;
+    href: string;
     icon: ReactNode;
     className?: string;
-    onClick?: () => void;
+    onClick?: (e: MouseEvent) => void;
 }
 
 interface PropsMobile {
@@ -17,11 +17,11 @@ interface PropsMobile {
     onClick?: () => void;
 }
 
-export function NavButton({ label, route, icon, className, onClick }: Props) {
+export function NavButton({ label, href, icon, className, onClick }: Props) {
 
     return (
         <>
-            <button onClick={onClick} className={`w-1/4 ${className}`}>
+            <a href={href} onClick={onClick} className={`w-1/4 text-center ${className ?? ""}`}>
                 <div className={"rounded-xl"}>
                     <p className={"text-lg font-source-code-pro hover:text-yellow-500 transform transition-all duration-300"}>{label}</p>
                 </div>
@@ -32,7 +32,7 @@ export function NavButton({ label, route, icon, className, onClick }: Props) {
                     {icon}
                     <p className={"text-sm"}>{label}</p>
                 </div>*/}
-            </button>
+            </a>
         </>
     )
 }

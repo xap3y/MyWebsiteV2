@@ -11,6 +11,16 @@ export interface Project {
     tags: string[];
     left_button?: ProjectButton;
     right_button?: ProjectButton;
+    github?: string; // repo name under github.com/xap3y
+    modrinth?: string; // project slug
+    spigot?: number; // SpigotMC resource id
+}
+
+export interface ProjectStats {
+    stars?: number;
+    pushedAt?: string;
+    modrinth?: number;
+    spigot?: number;
 }
 
 export interface ProjectData {

@@ -1,17 +1,20 @@
 'use client';
 
 import React, { MouseEvent, useEffect, useRef, useState } from "react";
-import { Project, ProjectButton } from "@/types/project";
+import { Project, ProjectButton, ProjectStats as Stats } from "@/types/project";
+import ProjectStats from "@/components/ProjectStats";
 import { Icon } from "@iconify/react";
 import { TagChip } from "@/components/ProjectCard";
 
 export default function ProjectModal({
                                          open,
                                          project,
+                                         stats,
                                          onClose,
                                      }: {
     open: boolean;
     project: Project | null;
+    stats?: Stats;
     onClose: () => void;
 }) {
     const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
@@ -139,6 +142,8 @@ export default function ProjectModal({
                                 ))}
                             </div>
                         )}
+
+                        <ProjectStats stats={stats} detailed />
 
                         <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed whitespace-pre-wrap">
                             {project.description}

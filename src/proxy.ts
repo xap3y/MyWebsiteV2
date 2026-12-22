@@ -1,5 +1,4 @@
 import {NextFetchEvent, NextRequest, NextResponse} from "next/server";
-import {validateUserAgent} from "@/util/uaValidator";
 
 const DISCORD_WEBHOOK_URL = process.env.DSC || "";
 
@@ -12,11 +11,6 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
 
     const ua = req.headers.get("user-agent") || "unknown";
     const route = req.nextUrl.pathname + req.nextUrl.search;
-
-    if (!validateUserAgent(ua).validFormat && !ua.includes("Uptime-Kuma")) {
-        console.log(`[Proxy] Forbidden UA: ${ua} on route ${route}`);
-        return new NextResponse("Blocked UA", {status: 403});
-    }
 
     if (process.env.NODE_ENV == "development") {
         console.log(`[Proxy] ${ip} -> ${route} | UA: ${ua}`);
@@ -50,5 +44,5 @@ async function postToDiscordWebhook(ip: string, route: string, ua: string) {
 }
 
 export const config = {
-    matcher: ["/((?!_next/static|_next/image|favicon.ico|fonts|robots.txt|sitemap.xml).*)"],
+    matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|opengraph-image|api/stats|fonts|robots.txt|sitemap.xml).*)"],
 };

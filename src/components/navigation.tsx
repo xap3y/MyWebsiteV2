@@ -127,12 +127,22 @@ export function Navigation({animations, value, label, setValue, back, redirect =
         }
     }
 
+    // Real links for crawlers and "open in new tab"; a plain click keeps the in-page switch.
+    const linkTo = (target: string) => ({
+        href: target === "home" || target === "goback" ? "/" : `/${target}`,
+        onClick: (e: React.MouseEvent) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            handleClick(target);
+        },
+    });
+
     return (
         <>
             <header
                 className={"w-full flex lg:flex-row p-4 lg:justify-between justify-center lg:pl-[10%] pl-[5%] relative overflow-hidden"}>
                 <div className={`${animations ? "animate-fadeBlur" : ""} flex items-center`}>
-                    <h1 className={`text-4xl font-source-code-pro ${animations ? "animate-fadeInTop lg:animate-fadeInLeft" : ""}`}>{"I'm " + header}</h1>
+                    <p className={`text-4xl font-source-code-pro ${animations ? "animate-fadeInTop lg:animate-fadeInLeft" : ""}`}>{"I'm " + header}</p>
                 </div>
                 {/*<div className={"border-2 rounded-lg border-battleship_gray flex gap-5 items-center px-5 animate-fadeInRight"}>
                     <NavButton label={"HOME"} route={"/home"} />
@@ -158,18 +168,18 @@ export function Navigation({animations, value, label, setValue, back, redirect =
                         {
                             back ?
                                 <>
-                                    <NavButton onClick={() => handleClick(value ? value : "goback")} icon={<FaHome size={30}/>} label={label ? label : "BACK"} route="/home"/>
+                                    <NavButton {...linkTo(value ? value : "goback")} icon={<FaHome size={30}/>} label={label ? label : "BACK"}/>
                                 </> :
                                 <>
-                                    <NavButton onClick={() => handleClick("home")} icon={<FaHome size={30}/>} label="HOME" route="/home"/>
+                                    <NavButton {...linkTo("home")} icon={<FaHome size={30}/>} label="HOME"/>
                                     <VerLine/>
-                                    <NavButton onClick={() => handleClick("about")} icon={<IoMdInformationCircleOutline size={30}/>} label="ABOUT" route="/about"/>
+                                    <NavButton {...linkTo("about")} icon={<IoMdInformationCircleOutline size={30}/>} label="ABOUT"/>
                                     <VerLine/>
-                                    <NavButton onClick={() => handleClick("projects")} icon={<HiOutlineCollection size={30}/>} label="PROJECTS" route="/projects"/>
+                                    <NavButton {...linkTo("projects")} icon={<HiOutlineCollection size={30}/>} label="PROJECTS"/>
                                     <VerLine/>
-                                    <NavButton onClick={() => handleClick("links")} icon={<RiLinksFill size={30}/>} label="LINKTREE" route="/links"/>
+                                    <NavButton {...linkTo("links")} icon={<RiLinksFill size={30}/>} label="LINKTREE"/>
                                     <VerLine/>
-                                    <NavButton onClick={() => handleClick("minigames")} icon={<RiLinksFill size={30}/>} label="MINIGAMES" route="/minigames"/>
+                                    <NavButton {...linkTo("minigames")} icon={<RiLinksFill size={30}/>} label="MINIGAMES"/>
                                 </>
                         }
                     </nav>
@@ -180,31 +190,31 @@ export function Navigation({animations, value, label, setValue, back, redirect =
                             <div className="flex items-center justify-between max-w-md mx-auto">
                                 <VercelTab
                                     active={value === "home"}
-                                    onClick={() => handleClick("home")}
+                                    {...linkTo("home")}
                                     icon={<FaHome size={20} />}
                                     label="Home"
                                 />
                                 <VercelTab
                                     active={value === "about"}
-                                    onClick={() => handleClick("about")}
+                                    {...linkTo("about")}
                                     icon={<IoMdInformationCircleOutline size={20} />}
                                     label="About"
                                 />
                                 <VercelTab
                                     active={value === "projects"}
-                                    onClick={() => handleClick("projects")}
+                                    {...linkTo("projects")}
                                     icon={<HiOutlineCollection size={20} />}
                                     label="Projects"
                                 />
                                 <VercelTab
                                     active={value === "links"}
-                                    onClick={() => handleClick("links")}
+                                    {...linkTo("links")}
                                     icon={<RiLinksFill size={20} />}
                                     label="Links"
                                 />
                                 <VercelTab
                                     active={value === "minigames"}
-                                    onClick={() => handleClick("minigames")}
+                                    {...linkTo("minigames")}
                                     icon={<FaGamepad size={20} />}
                                     label="Minigames"
                                 />
@@ -216,7 +226,7 @@ export function Navigation({animations, value, label, setValue, back, redirect =
                                 <div className="flex items-center justify-between max-w-md mx-auto">
                                     <VercelTab
                                         active={value === "home"}
-                                        onClick={() => handleClick(value ? value : "goback")}
+                                        {...linkTo(value ? value : "goback")}
                                         icon={<FaHome size={20} />}
                                         label={label ? label : "BACK"}
                                     />
@@ -233,9 +243,10 @@ export function Navigation({animations, value, label, setValue, back, redirect =
     )
 }
 
-function VercelTab({ active, onClick, icon, label }: { active: boolean, onClick: () => void, icon: React.ReactNode, label: string }) {
+function VercelTab({ active, href, onClick, icon, label }: { active: boolean, href: string, onClick: (e: React.MouseEvent) => void, icon: React.ReactNode, label: string }) {
     return (
-        <button
+        <a
+            href={href}
             onClick={onClick}
             className={`flex flex-1 flex-col items-center gap-1 py-2 px-1 transition-all duration-200 ${
                 active ? "text-white" : "text-neutral-500 hover:text-neutral-300"
@@ -255,6 +266,6 @@ function VercelTab({ active, onClick, icon, label }: { active: boolean, onClick:
             <div className={`absolute top-0 w-1/4 h-[2px] bg-white transition-transform duration-300 ${
                 active ? "scale-x-100" : "scale-x-0"
             }`} />
-        </button>
+        </a>
     );
 }

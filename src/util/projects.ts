@@ -3,6 +3,7 @@ import {Project} from "@/types/project";
 export const projects: Project[] = [
     {
         name: "XAP3Y.eu",
+        github: "MyWebsiteV2",
         url: "https://xap3y.eu",
         description: "My personal website, built with TS, React, Next.js and Tailwind CSS.",
         tags: [
@@ -19,6 +20,7 @@ export const projects: Project[] = [
     },
     {
         name: "Space",
+        github: "front-space-v2",
         url: "https://space.xap3y.eu",
         description: "Image/file hosting service, pastebin host, temp email, file host and URL shortener. API made with Java and Spring Boot, and a frontend made with React and Next.js.",
         tags: [
@@ -64,6 +66,7 @@ export const projects: Project[] = [
     },
     {
         name: "XaGUI",
+        github: "XaGUI",
         url: "https://xagui.xap3y.eu",
         description: "Lightweight Minecraft menu API. This API allows you to easily set button actions, define onClose and onOpen actions, and perform fast icon updates without reopening the GUI. You can also create multi-page GUI's.",
         tags: [
@@ -85,12 +88,14 @@ export const projects: Project[] = [
     },
     {
         name: "Connect4",
+        github: "ConnectFour",
+        modrinth: "connectfour",
+        spigot: 117864,
         url: "https://www.spigotmc.org/resources/connect-four-1v1-gui-minigame-1-8-8-1-21.117864/",
         description: "1vs1 Connect4 GUI minigame for Minecraft servers. It is created using my GUI library XaGUI and it's fully compatible with any Minecraft server bukkit platform and versions up to 1.21.x",
         tags: [
             "https://img.shields.io/badge/Kotlin-%237F52FF.svg?logo=kotlin&logoColor=white",
-            "https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white",
-            "https://camo.githubusercontent.com/5125932a75d16561bc2c03be7b787f859264f0dccdc1ee9f3c211ff4ecb182a4/68747470733a2f2f696d672e736869656c64732e696f2f7370696765742f646f776e6c6f6164732f313137383634"
+            "https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white"
         ],
         right_button: {
             label: "SpigotMC",
@@ -138,6 +143,9 @@ export const projects: Project[] = [
     },
     {
         name: "Report System",
+        github: "ReportSystem",
+        modrinth: "reports",
+        spigot: 134141,
         url: "https://playcore.cz",
         description: "A powerful, high-performance reporting solution for Velocity proxy servers, seamlessly integrated with Discord and MariaDB. This plugin bridges the gap between your Minecraft server and staff team by creating dedicated Discord channels for every report.",
         tags: [
@@ -157,6 +165,7 @@ export const projects: Project[] = [
     },
     {
         name: "GunGame Plugin",
+        github: "GunGame",
         description: "A plugin for Minecraft servers that adds GunGame minigame to the game. Players need to kill other players to get new weapons and win the game.",
         tags: [
             "https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white",
@@ -175,6 +184,9 @@ export const projects: Project[] = [
     },
     {
         name: "Mentions Plugin",
+        github: "MentionsPlugin",
+        modrinth: "chat-mentions",
+        spigot: 137565,
         description: "A plugin for Minecraft servers that adds Easter egg hunt to the game. Players need to find eggs hidden around the map and collect them.",
         tags: [
             "https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white"
@@ -210,6 +222,9 @@ export const projects: Project[] = [
     },
     {
         name: "McGeocaching & EggHunt",
+        github: "EggHunt",
+        modrinth: "egghunt-and-geocaching",
+        spigot: 133920,
         description: "Geocaching remake for Minecraft. Including BlueMap API integration, custom GUI menu and unique features. Also including EggHunt which adds Easter/Christmas/Halloween hunt to the game. Players have to find eggs/pumpkins or presents hidden around the map and collect them",
         tags: [
             "https://img.shields.io/badge/Java-%23ED8B00.svg?logo=openjdk&logoColor=white"
@@ -283,6 +298,7 @@ export const projects: Project[] = [
     },
     {
         name: "McPanel",
+        github: "McPanel",
         description: "A web panel for building and deploying Minecraft plugins. It allows you to manage multiple servers and their plugins from a single interface.",
         tags: [
             "https://img.shields.io/badge/Go-%2300ADD8.svg?&logo=go&logoColor=white",

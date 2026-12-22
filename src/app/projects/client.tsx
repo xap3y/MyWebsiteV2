@@ -1,12 +1,21 @@
 'use client';
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import type { ProjectStats } from "@/types/project";
 import { projects } from "@/util/projects";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectModal from "@/components/ProjectModal";
 
 export default function Projects() {
     const [openName, setOpenName] = useState<string | null>(null);
+    const [stats, setStats] = useState<Record<string, ProjectStats>>({});
+
+    useEffect(() => {
+        fetch("/api/stats")
+            .then((res) => (res.ok ? res.json() : {}))
+            .then(setStats)
+            .catch(() => {}); // cards work without the numbers
+    }, []);
 
     const selectedProject = useMemo(
         () => projects.find((p) => p.name === openName) || null,
@@ -28,6 +37,7 @@ export default function Projects() {
                         <ProjectCard
                             key={project.name}
                             project={project}
+                            stats={stats[project.name]}
                             onOpen={() => setOpenName(project.name)}
                         />
                     ))}
@@ -38,6 +48,7 @@ export default function Projects() {
 
             <ProjectModal
                 project={selectedProject}
+                stats={selectedProject ? stats[selectedProject.name] : undefined}
                 open={!!selectedProject}
                 onClose={() => setOpenName(null)}
             />

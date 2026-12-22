@@ -90,13 +90,12 @@ export default function page() {
                 </>
             )}
 
-            {isLoaded && (
-                <>
-                    <Navigation setValue={setValue} value={value} animations={animation} />
+            {/* In the HTML from the start so crawlers see it; the key restarts animations after the intro. */}
+            <div key={String(isLoaded)} hidden={!isLoaded}>
+                <Navigation setValue={setValue} value={value} animations={animation} />
 
-                    <Index2 value={value} discord={discordDetails} />
-                </>
-            )}
+                <Index2 value={value} discord={discordDetails} />
+            </div>
         </>
     );
 }

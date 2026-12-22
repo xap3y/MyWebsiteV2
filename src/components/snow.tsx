@@ -20,10 +20,14 @@ type Flake = {
     sway: number;
 };
 
+// December to February, by the visitor's clock.
+const isWinter = () => [11, 0, 1].includes(new Date().getMonth());
+
 export default function Snow() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
+        if (!isWinter()) return;
         // Respect users who opted out of motion.
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
